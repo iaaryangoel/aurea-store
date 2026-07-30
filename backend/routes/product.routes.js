@@ -1,0 +1,10 @@
+const r = require("express").Router();
+const c = require("../controllers/product.controller");
+const { protect, sellerOrAdmin } = require("../middleware/auth");
+r.get("/", c.list);
+r.get("/mine/list", protect, sellerOrAdmin, c.mine);
+r.get("/:slug", c.get);
+r.post("/", protect, sellerOrAdmin, c.create);
+r.put("/:id", protect, sellerOrAdmin, c.update);
+r.delete("/:id", protect, sellerOrAdmin, c.remove);
+module.exports = r;

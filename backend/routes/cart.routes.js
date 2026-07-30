@@ -1,0 +1,11 @@
+const r = require("express").Router();
+const c = require("../controllers/cart.controller");
+const { protect, customerOnly } = require("../middleware/auth");
+r.use(protect, customerOnly);
+r.get("/", c.get);
+r.post("/", c.add);
+r.post("/add-custom", c.addCustomized);
+r.put("/", c.update);
+r.delete("/clear", c.clear);
+r.delete("/:productId", c.remove);
+module.exports = r;
