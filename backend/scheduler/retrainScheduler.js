@@ -6,7 +6,7 @@ function runPython(scriptName) {
   return new Promise((resolve, reject) => {
     const script = path.join(__dirname, "../ml", scriptName);
 
-    const python = spawn("python", [script]);
+    const python = spawn("python3", [script]);
 
     let error = "";
 

@@ -5,7 +5,7 @@ exports.runPrediction = () => {
   return new Promise((resolve, reject) => {
     const script = path.join(__dirname, "../ml/predict_pending.py");
 
-    const python = spawn("python", [script]);
+    const python = spawn("python3", [script]);
 
     let output = "";
     let error = "";
